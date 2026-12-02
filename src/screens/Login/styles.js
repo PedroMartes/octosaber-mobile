@@ -9,7 +9,7 @@ export const styles = StyleSheet.create({
   content: {
     padding: 24,
     justifyContent: 'center',
-    flex: 1,
+    flexGrow: 1,
   },
   brand: {
     flexDirection: 'row',

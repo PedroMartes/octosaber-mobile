@@ -2,12 +2,12 @@ import React, { useCallback, useEffect, useState } from 'react';
 import {
   View,
   Text,
-  SafeAreaView,
   ScrollView,
   TextInput,
   TouchableOpacity,
   ActivityIndicator,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { BookOpen, Clock, Search, X } from 'lucide-react-native';
 import { theme } from '../../styles/theme';
 import { styles } from './styles';
@@ -46,8 +46,11 @@ export default function CursosScreen({ navigation }) {
   );
 
   return (
-    <SafeAreaView style={styles.container}>
-      <ScrollView contentContainerStyle={styles.content}>
+    <SafeAreaView edges={['top', 'left', 'right']} style={styles.container}>
+      <ScrollView
+        contentContainerStyle={styles.content}
+        keyboardShouldPersistTaps="handled"
+      >
         <View>
           <View style={styles.headerRow}>
             <Text style={styles.title}>Cursos</Text>

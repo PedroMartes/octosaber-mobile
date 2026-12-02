@@ -2,13 +2,13 @@ import React, { useCallback, useState } from 'react';
 import {
   View,
   Text,
-  SafeAreaView,
   ScrollView,
   FlatList,
   TouchableOpacity,
   ActivityIndicator,
   useWindowDimensions,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect } from '@react-navigation/native';
 import {
   User,
@@ -116,7 +116,7 @@ export default function HomeScreen({ navigation }) {
   }
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView edges={['top', 'left', 'right']} style={styles.container}>
       <ScrollView contentContainerStyle={styles.content}>
         {/* Cabeçalho do Utilizador */}
         <View style={styles.header}>

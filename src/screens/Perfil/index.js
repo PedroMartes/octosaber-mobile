@@ -3,10 +3,10 @@ import {
   ActivityIndicator,
   View,
   Text,
-  SafeAreaView,
   ScrollView,
   TouchableOpacity,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import {
   User,
   Award,
@@ -15,6 +15,7 @@ import {
   ChevronRight,
   BookOpen,
   Calendar,
+  Crown,
 } from 'lucide-react-native';
 import {
   getCurrentUser,
@@ -110,7 +111,7 @@ export default function PerfilScreen({ navigation }) {
   }
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView edges={['top', 'left', 'right']} style={styles.container}>
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.header}>
           <View style={styles.avatarContainer}>
@@ -167,6 +168,24 @@ export default function PerfilScreen({ navigation }) {
               <View style={styles.menuItemLeft}>
                 <Calendar color={theme.colors.lime} size={20} />
                 <Text style={styles.menuItemText}>Plano de Estudos</Text>
+              </View>
+              <ChevronRight color={theme.colors.muted} size={18} />
+            </TouchableOpacity>
+          </View>
+        </View>
+
+        <View>
+          <Text style={styles.sectionTitle}>Plano e benefícios</Text>
+          <View style={styles.menuGroup}>
+            <TouchableOpacity
+              style={[styles.menuItem, { borderBottomWidth: 0 }]}
+              onPress={() => navigation.navigate('Assinatura')}
+              activeOpacity={0.7}
+              accessibilityRole="button"
+            >
+              <View style={styles.menuItemLeft}>
+                <Crown color={theme.colors.lime} size={20} />
+                <Text style={styles.menuItemText}>Assinatura</Text>
               </View>
               <ChevronRight color={theme.colors.muted} size={18} />
             </TouchableOpacity>

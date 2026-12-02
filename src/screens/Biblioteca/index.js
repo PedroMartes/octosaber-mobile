@@ -2,13 +2,13 @@ import React, { useEffect, useMemo, useState } from 'react';
 import {
   View,
   Text,
-  SafeAreaView,
   TextInput,
   FlatList,
   TouchableOpacity,
   ActivityIndicator,
   Linking,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { Search, ArrowLeft } from 'lucide-react-native';
 import Mascote from '../../components/Mascote';
 import { theme } from '../../styles/theme';
@@ -92,6 +92,7 @@ export default function BibliotecaScreen({ navigation }) {
         keyExtractor={(item) => String(item.id_livro)}
         renderItem={renderItem}
         contentContainerStyle={styles.content}
+        keyboardShouldPersistTaps="handled"
         ListHeaderComponent={
           <>
             <View style={styles.headerRow}>

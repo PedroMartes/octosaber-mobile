@@ -3,10 +3,13 @@ import {
   View,
   Text,
   TextInput,
+  ScrollView,
+  KeyboardAvoidingView,
+  Platform,
   TouchableOpacity,
-  SafeAreaView,
   ActivityIndicator,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { Eye, EyeOff, School, User } from 'lucide-react-native';
 import Mascote from '../../components/Mascote';
 import { theme } from '../../styles/theme';
@@ -43,7 +46,14 @@ export default function LoginScreen({ navigation }) {
 
   return (
     <SafeAreaView style={styles.container}>
-      <View style={styles.content}>
+      <KeyboardAvoidingView
+        style={styles.container}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      >
+        <ScrollView
+          contentContainerStyle={styles.content}
+          keyboardShouldPersistTaps="handled"
+        >
         <View style={styles.brand}>
           <View style={styles.logo}>
             <Text style={styles.logoText}>OS</Text>
@@ -188,7 +198,8 @@ export default function LoginScreen({ navigation }) {
             </Text>
           )}
         </TouchableOpacity>
-      </View>
+        </ScrollView>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 }

@@ -3,11 +3,13 @@ import {
     ActivityIndicator,
     View,
     Text,
-    SafeAreaView,
+    KeyboardAvoidingView,
+    Platform,
     ScrollView,
     TextInput,
     TouchableOpacity,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { ArrowLeft, Send, FileText } from 'lucide-react-native';
 import { theme } from '../../styles/theme';
 import { styles } from './styles';
@@ -62,7 +64,14 @@ export default function RedacaoScreen({ navigation }) {
 
     return (
         <SafeAreaView style={styles.container}>
-            <ScrollView contentContainerStyle={styles.content}>
+            <KeyboardAvoidingView
+                style={styles.container}
+                behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+            >
+            <ScrollView
+                contentContainerStyle={styles.content}
+                keyboardShouldPersistTaps="handled"
+            >
                 {/* Topo / Voltar */}
                 <View style={styles.headerNav}>
                     <TouchableOpacity
@@ -145,6 +154,7 @@ export default function RedacaoScreen({ navigation }) {
                     </Text>
                 ) : null}
             </ScrollView>
+            </KeyboardAvoidingView>
         </SafeAreaView>
     );
 }

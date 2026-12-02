@@ -1,12 +1,12 @@
 import React, { useCallback, useState } from 'react';
 import {
   ActivityIndicator,
-  SafeAreaView,
   ScrollView,
   Text,
   TouchableOpacity,
   View,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect } from '@react-navigation/native';
 import { ArrowLeft, BookOpen, CheckCircle2 } from 'lucide-react-native';
 import { getCourses, getProgress } from '../../services/api';

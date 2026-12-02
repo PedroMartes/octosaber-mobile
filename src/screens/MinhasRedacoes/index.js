@@ -3,10 +3,10 @@ import {
   ActivityIndicator,
   View,
   Text,
-  SafeAreaView,
   ScrollView,
   TouchableOpacity,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { ArrowLeft, ChevronRight } from 'lucide-react-native';
 import { theme } from '../../styles/theme';
 import { getEssays } from '../../services/api';

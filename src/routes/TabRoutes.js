@@ -1,5 +1,6 @@
 import React from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Home, BookOpen, CheckSquare, User } from 'lucide-react-native';
 
 import { theme } from '../styles/theme';
@@ -13,16 +14,19 @@ import PerfilScreen from '../screens/Perfil';
 const Tab = createBottomTabNavigator();
 
 export default function TabRoutes() {
+  const insets = useSafeAreaInsets();
+
   return (
     <Tab.Navigator
       screenOptions={{
         headerShown: false, // Oculta o cabeçalho padrão do React Navigation
+        tabBarHideOnKeyboard: true,
         tabBarStyle: {
           backgroundColor: theme.colors.navy, // Cor de fundo da barra
           borderTopColor: theme.colors.line, // Cor da borda superior
           borderTopWidth: 1,
-          height: 80, // Altura da barra
-          paddingBottom: 8,
+          height: 80 + insets.bottom,
+          paddingBottom: 8 + insets.bottom,
           paddingTop: 8,
         },
         tabBarActiveTintColor: theme.colors.lime, // Cor do ícone e texto ativo

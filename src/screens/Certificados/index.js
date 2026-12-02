@@ -4,10 +4,10 @@ import {
   Linking,
   View,
   Text,
-  SafeAreaView,
   ScrollView,
   TouchableOpacity,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { ArrowLeft, Award, Download } from 'lucide-react-native';
 import { theme } from '../../styles/theme';
 import { getAssetUrl, getCertificates } from '../../services/api';

@@ -215,7 +215,7 @@ export function markNotificationRead(idNotificacao) {
   });
 }
 
-export async function getStudyPlans() {
+export async function getSubscriptionPlans() {
   const data = await request('planos');
   return data.planos;
 }
